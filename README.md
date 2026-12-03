@@ -34,6 +34,16 @@ Set-Location ..\backend
 npm.cmd install
 ```
 
+## Publicação na Netlify
+
+O `netlify.toml` na raiz configura a Netlify para instalar as dependências
+e rodar `npm run build` em `frontend/`, publicando `dist/frontend/browser`
+relativo a essa pasta. É nesse diretório que o Angular gera o `index.html`
+servido em `/`. O BFF NestJS não faz parte desse deploy.
+
+Após publicar, abra `/` no endereço do deploy e confirme que a tela do
+SmartCupom carrega sem retornar HTTP 404.
+
 ## Estado atual
 
 O repositório contém a fundação executável do frontend Angular e do BFF NestJS. A tela atual apresenta o propósito e os princípios do produto; pesquisa de produtos, importação de cupons e cálculo de elegibilidade ainda não foram implementados.
