@@ -1,0 +1,8 @@
+.npm-cache/
+.npmcache/
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example

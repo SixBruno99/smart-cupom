@@ -1,0 +1,191 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88px;
+  border-bottom: 1px solid #e7e9e4;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #17251c;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: #d9f078;
+  color: #17251c;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #647064;
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #88ad31;
+}
+
+.hero {
+  max-width: 780px;
+  padding: 100px 0 80px;
+}
+
+.eyebrow,
+.step {
+  color: #70812e;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 22px 0 18px;
+  color: #18241c;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+  line-height: 1.02;
+}
+
+h1 span {
+  color: #718333;
+}
+
+.intro {
+  max-width: 620px;
+  margin: 0;
+  color: #657067;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 650px;
+  margin-top: 34px;
+  padding: 18px 20px;
+  border: 1px solid #e5e9d7;
+  border-radius: 14px;
+  background: #f7f9f0;
+  color: #47513e;
+}
+
+.notice-icon {
+  color: #718333;
+  font-size: 20px;
+}
+
+.notice p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-bottom: 90px;
+}
+
+.principle-card {
+  min-height: 160px;
+  padding: 22px;
+  border: 1px solid #e7e9e4;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.principle-card h2 {
+  margin: 22px 0 8px;
+  color: #263128;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+
+.principle-card p {
+  margin: 0;
+  color: #707970;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 22px 0 30px;
+  border-top: 1px solid #e7e9e4;
+  color: #858b83;
+  font-size: 12px;
+}
+
+@media (max-width: 680px) {
+  .page-shell {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .topbar {
+    min-height: 72px;
+  }
+
+  .status {
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 76px 0 56px;
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+
+  .principles {
+    grid-template-columns: 1fr;
+    padding-bottom: 56px;
+  }
+
+  .principle-card {
+    min-height: 0;
+  }
+
+  .principle-card h2 {
+    margin-top: 14px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

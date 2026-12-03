@@ -2,6 +2,44 @@
 
 **Inteligência na descoberta. Precisão na economia.**
 
+## Executar localmente
+
+Requisitos: Node.js 24.14 ou compatível e npm.
+
+Abra dois terminais na raiz do repositório:
+
+```powershell
+Set-Location frontend
+npm.cmd start -- --host 127.0.0.1
+```
+
+A interface ficará disponível em <http://localhost:4200>.
+
+No segundo terminal:
+
+```powershell
+Set-Location backend
+npm.cmd run start:dev
+```
+
+O BFF ficará disponível em <http://localhost:3000>; o endpoint inicial de saúde é <http://localhost:3000/health>.
+
+As dependências devem ser instaladas uma vez em cada pasta, se ainda não houver `node_modules`:
+
+```powershell
+Set-Location frontend
+npm.cmd install
+
+Set-Location ..\backend
+npm.cmd install
+```
+
+## Estado atual
+
+O repositório contém a fundação executável do frontend Angular e do BFF NestJS. A tela atual apresenta o propósito e os princípios do produto; pesquisa de produtos, importação de cupons e cálculo de elegibilidade ainda não foram implementados.
+
+Consulte a [documentação do produto](docs/01-visao-do-produto.md), a [arquitetura](docs/04-arquitetura.md) e o [roadmap](docs/08-roadmap.md).
+
 SmartCupom é uma aplicação web para descobrir cupons promocionais em
 fontes autorizadas, interpretar suas regras, avaliar a elegibilidade em
 relação a um produto e ordenar as oportunidades pela economia estimada.
