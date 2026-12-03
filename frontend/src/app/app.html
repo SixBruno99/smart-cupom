@@ -10,21 +10,86 @@
   <section class="hero" aria-labelledby="hero-title">
     <p class="eyebrow">COMPRE COM MAIS INFORMAÇÃO</p>
     <h1 id="hero-title">Inteligência na descoberta.<br /><span>Precisão na economia.</span></h1>
-    <p class="intro">
-      Estamos preparando uma forma mais clara de encontrar cupons, entender suas regras
-      e estimar a economia para cada produto.
-    </p>
-    <div class="notice" role="status">
-      <span class="notice-icon" aria-hidden="true">✦</span>
-      <p>A base do SmartCupom está pronta. A pesquisa de produtos e a análise de cupons serão as próximas etapas.</p>
-    </div>
+    <p class="intro">Informe um produto para começar. A identificação automática será habilitada quando uma fonte autorizada estiver conectada.</p>
+    <form class="product-form" (submit)="$event.preventDefault(); submit()">
+      <label for="product">Link do Mercado Livre ou descrição do produto</label>
+      <div class="input-row">
+        <input id="product" type="text" maxlength="501" autocomplete="off" placeholder="https://www.mercadolivre.com.br/... ou descreva o produto" [value]="productInput()" (input)="updateInput($event)" />
+        <button type="submit">Continuar</button>
+      </div>
+      <p class="hint">Aceitamos descrições ou links HTTPS de mercadolivre.com.br. O link será validado localmente e não será acessado.</p>
+    </form>
+    @if (result(); as submission) {
+      <div class="notice" role="status" aria-live="polite">
+        @if (submission.kind === 'invalid') {
+          <p>{{ submission.message }}</p>
+        } @else {
+          <p>Entrada validada. A identificação do produto ainda está pendente: nenhuma fonte de dados está conectada.</p>
+          @if (submission.kind === 'url') {
+            <a [href]="submission.value" target="_blank" rel="noopener noreferrer">Abrir anúncio informado</a>
+          }
+        }
+      </div>
+    }
+  </section>
+
+  <section class="coupon-import" aria-labelledby="coupon-heading">
+    <p class="eyebrow">IMPORTAÇÃO MANUAL</p>
+    <h2 id="coupon-heading">Cole uma mensagem com cupons</h2>
+    <label for="coupon-text">Texto da mensagem (até 10.000 caracteres)</label>
+    <textarea id="coupon-text" maxlength="10000" rows="5" placeholder="Ex.: Cupom: ECONOMIZE20 — 20% de desconto acima de R$ 100" (input)="parseCouponText($event)"></textarea>
+    <label for="product-price">Preço do produto para estimativa (R$)</label>
+    <input id="product-price" type="number" min="0" step="0.01" placeholder="Informe um preço" (input)="updatePrice($event)" />
+    @if (couponText().length > 0) {
+      <div class="coupon-results" aria-live="polite">
+        @if (coupons().length === 0) {
+          <p>Nenhum código reconhecido. Use formatos como “Cupom: ABC123” ou “Use ABC123”.</p>
+        } @else {
+          <h3>{{ coupons().length }} código(s) identificado(s)</h3>
+          @for (coupon of coupons(); track coupon.code) {
+            <article class="coupon-result">
+              <strong>{{ coupon.code }}</strong>
+              <span>{{ coupon.discount ?? 'Benefício não identificado' }}</span>
+              @if (coupon.minimumPurchase !== null) { <span>Compra mínima: R$ {{ coupon.minimumPurchase }}</span> }
+              @if (coupon.maxDiscount !== null) { <span>Teto: R$ {{ coupon.maxDiscount }}</span> }
+              <button type="button" (click)="copyCode(coupon.code)">Copiar código</button>
+              @if (copiedCode() === coupon.code) { <span role="status">Copiado</span> }
+            </article>
+          }
+          <p class="hint">Extração local estimada; confirme as regras na fonte. Nenhum cupom foi verificado.</p>
+        }
+    @if (rankedCoupons().length > 0) {
+      <h3>Cupons ordenados por economia estimada</h3>
+      @for (coupon of rankedCoupons(); track coupon.code) {
+        <article class="coupon-result">
+          <strong>{{ coupon.code }}</strong>
+          <span>{{ coupon.estimatedSavings === null ? 'Economia indisponível' : ('Economia estimada: R$ ' + coupon.estimatedSavings.toFixed(2)) }}</span>
+          @if (coupon.estimatedFinalPrice !== null) { <span>Preço final estimado: R$ {{ coupon.estimatedFinalPrice.toFixed(2) }}</span> }
+          <span>Elegibilidade desconhecida</span>
+        </article>
+      }
+      <p class="hint">Ranking usa o preço informado por você. Validade, fonte e aplicação dos cupons não foram confirmadas.</p>
+    }
+      </div>
+    }
+  </section>
+
+  <section class="history" aria-labelledby="history-heading">
+    <div class="history-heading"><h2 id="history-heading">Histórico neste navegador</h2>@if (history().length > 0) { <button type="button" (click)="clearHistory()">Limpar histórico</button> }</div>
+    @if (history().length === 0) {
+      <p class="hint">Pesquisas estruturadas aparecerão aqui. O texto original colado não é armazenado.</p>
+    } @else {
+      @for (entry of history(); track entry.id) {
+        <article class="history-entry"><strong>{{ entry.productLabel }}</strong><span>Origem: informado pelo usuário</span><time [attr.datetime]="entry.createdAt">{{ entry.createdAt }}</time><span>Códigos: {{ entry.couponCodes.join(', ') || 'nenhum' }}</span></article>
+      }
+    }
   </section>
 
   <section class="principles" aria-label="Como o SmartCupom funciona">
     <article class="principle-card">
       <span class="step">01</span>
       <h2>Fontes identificadas</h2>
-      <p>Cada oportunidade terá origem e horário da informação visíveis.</p>
+      <p>Resultados futuros mostrarão origem e horário da informação.</p>
     </article>
     <article class="principle-card">
       <span class="step">02</span>

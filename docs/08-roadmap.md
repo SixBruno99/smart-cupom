@@ -89,3 +89,23 @@ Depois, implementar, testar e revisar.
 5.  Executar testes e revisar diff.
 6.  Pedir explicação dos conceitos usados.
 7.  Atualizar documentação e registrar decisão relevante.
+
+### Situação da etapa 2
+
+O formulário e a validação local de descrições e URLs HTTPS do Mercado Livre estão implementados. A entrada não é enviada ao servidor e nenhum link é acessado. A identificação real ainda depende da escolha de uma fonte autorizada; por isso, a interface informa que o resultado está pendente.
+
+### Situação da etapa 3
+
+A importação manual e o parser determinístico inicial estão implementados no frontend. O parser reconhece códigos promocionais, deduplica códigos e tenta extrair percentual, valor mínimo e teto na mesma linha. A interpretação é heurística e não confirma validade. IA e conectores externos continuam pendentes.
+
+### Situação da etapa 4
+
+O motor determinístico inicial está implementado em `frontend/src/app/coupon-eligibility.ts`, com validade, valor mínimo, desconto percentual com teto e desconto fixo. Resultado sem validade, preço ou regra suficiente é `UNKNOWN`. Os cálculos são estimativas e não confirmam aplicação. Integração na tela de resultados depende de produto identificado e regras normalizadas pelo parser.
+
+### Situação da etapa 5
+
+A interface agora ordena os cupons extraídos pelo desconto estimado com base em um preço informado manualmente, mostrando economia e preço final estimados quando há dados suficientes. A elegibilidade continua UNKNOWN porque validade e disponibilidade não são confirmadas. Histórico, origem/timestamp, copiar código e abrir anúncio seguem pendentes de fontes e fluxo de produto completos.
+
+### Ações locais e histórico
+
+Os cards permitem copiar códigos e o link do anúncio só aparece após validação local da URL HTTPS do Mercado Livre, abrindo em nova aba com `noopener noreferrer`. O histórico é salvo apenas no armazenamento local do navegador, limitado a 20 entradas estruturadas, com timestamp UTC, domínio ou rótulo genérico de descrição, códigos extraídos e origem `USER_PASTED`. O texto integral colado não é salvo e o histórico pode ser apagado. Isso não comprova disponibilidade do cupom; evidências de fontes externas continuam pendentes de integração autorizada.
