@@ -19,16 +19,22 @@ export class App {
   protected readonly productPrice = signal<number | null>(null);
   protected readonly history = signal<SearchHistoryEntry[]>(readSearchHistory(localStorage));
   protected readonly copiedCode = signal<string | null>(null);
+  private readonly activeHistoryId = signal<string | null>(null);
 
   protected updateInput(event: Event): void {
     this.productInput.set((event.target as HTMLInputElement).value);
     this.result.set(null);
+    this.activeHistoryId.set(null);
   }
 
   protected submit(): void {
     const result = validateProductInput(this.productInput());
     this.result.set(result);
-    if (result.kind !== 'invalid') this.saveHistory(result.kind === 'url' ? result.hostname : 'Descrição informada');
+    if (result.kind !== 'invalid') {
+      const id = crypto.randomUUID();
+      this.activeHistoryId.set(id);
+      this.saveHistory(result.kind === 'url' ? result.hostname : 'Descrição informada', id);
+    }
   }
 
   protected parseCouponText(event: Event): void {
@@ -38,7 +44,8 @@ export class App {
     this.rankedCoupons.set(rankCoupons(parseCoupons(text), this.productPrice()));
     const submitted = this.result();
     if (submitted?.kind === 'url' || submitted?.kind === 'description') {
-      this.saveHistory(submitted.kind === 'url' ? submitted.hostname : 'Descrição informada');
+      const id = this.activeHistoryId();
+      if (id) this.saveHistory(submitted.kind === 'url' ? submitted.hostname : 'Descrição informada', id);
     }
   }
 
@@ -62,10 +69,11 @@ export class App {
     this.history.set([]);
   }
 
-  private saveHistory(productLabel: string): void {
-    const now = new Date().toISOString();
+  private saveHistory(productLabel: string, id: string): void {
+    const current = this.history().find((entry) => entry.id === id);
+    const now = current?.createdAt ?? new Date().toISOString();
     const entry: SearchHistoryEntry = {
-      id: `${now}-${productLabel}`,
+      id,
       createdAt: now,
       productLabel,
       couponCodes: this.coupons().map(({ code }) => code),

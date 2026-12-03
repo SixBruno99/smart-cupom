@@ -109,3 +109,7 @@ A interface agora ordena os cupons extraídos pelo desconto estimado com base em
 ### Ações locais e histórico
 
 Os cards permitem copiar códigos e o link do anúncio só aparece após validação local da URL HTTPS do Mercado Livre, abrindo em nova aba com `noopener noreferrer`. O histórico é salvo apenas no armazenamento local do navegador, limitado a 20 entradas estruturadas, com timestamp UTC, domínio ou rótulo genérico de descrição, códigos extraídos e origem `USER_PASTED`. O texto integral colado não é salvo e o histórico pode ser apagado. Isso não comprova disponibilidade do cupom; evidências de fontes externas continuam pendentes de integração autorizada.
+
+### Revisão posterior da etapa 5
+
+Histórico local, cópia de código e abertura explícita do anúncio validado estão implementados. O histórico é atualizado pela pesquisa atual, sem criar um registro por alteração no texto. Permanecem pendentes evidências fornecidas por fonte autorizada, sincronização de histórico e identificação real do produto.

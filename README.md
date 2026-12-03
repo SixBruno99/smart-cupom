@@ -6,6 +6,8 @@
 
 Requisitos: Node.js 24.14 ou compatível e npm.
 
+O BFF carrega variáveis locais do arquivo `.env` na raiz (opcional). Use `.env.example` como referência e mantenha credenciais reais apenas no `.env` ou no gerenciador de segredos do serviço de deploy.
+
 Abra dois terminais na raiz do repositório:
 
 ```powershell
